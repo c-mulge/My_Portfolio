@@ -120,9 +120,6 @@ const ProjectDisplay = () => {
 
     projects.forEach((project) => animateProject(project.id, project.direction));
 
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
   }, []);
 
   return (
@@ -149,7 +146,7 @@ const ProjectDisplay = () => {
           {projects.map((project) => (
             <article
               key={project.id}
-              className={`project-${project.id}-container flex flex-col items-center gap-12 md:${project.direction === "left" ? "flex-row" : "flex-row-reverse"}`}
+              className={`project-${project.id}-container flex flex-col items-center gap-12 ${project.direction === "left" ? "md:flex-row" : "md:flex-row-reverse"}`}
             >
               <div className="flex w-full flex-col space-y-4 md:w-1/2">
                 <div className="flex items-center gap-3">
